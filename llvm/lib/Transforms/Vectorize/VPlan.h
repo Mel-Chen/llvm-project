@@ -1326,9 +1326,9 @@ class LLVM_ABI_FOR_TEST VPInstruction : public VPRecipeWithIRFlags,
 public:
   /// VPlan opcodes, extending LLVM IR with idiomatics instructions.
   enum {
-    FirstOrderRecurrenceSplice = Instruction::OtherOpsEnd +
-        1, // Combines the incoming and previous
-           // values of a first-order recurrence.
+    FirstOrderRecurrenceSplice =
+            Instruction::OtherOpsEnd + 1, // Combines the incoming and previous
+                                          // values of a first-order recurrence.
     Not,
     // Creates a mask where each lane is active (true) whilst the current
     // counter (first operand + index) is less than the second operand. i.e.
@@ -1424,6 +1424,10 @@ public:
     /// the identity value for the reduction and an integer indicating the
     /// scaling factor.
     ReductionStartVector,
+    /// Start vector for first-order recurrences with 2 operands: the original
+    /// start value and the number of lanes N. Produces a poison vector with the
+    /// start value at lane N - 1. For scalar VFs, produces the start value.
+    FORStartVector,
     /// Extracts a single lane (first operand) from a set of vector operands.
     /// The lane specifies an index into a vector formed by combining all vector
     /// operands (all operands after the first one).
