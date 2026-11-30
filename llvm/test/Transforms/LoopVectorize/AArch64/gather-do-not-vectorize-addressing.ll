@@ -212,9 +212,8 @@ define void @load_used_as_address_via_recurrence(ptr noalias %A, ptr noalias %sr
 ; SVE:       [[VECTOR_PH]]:
 ; SVE-NEXT:    [[N_MOD_VF:%.*]] = urem i64 [[N]], [[TMP1]]
 ; SVE-NEXT:    [[N_VEC:%.*]] = sub i64 [[N]], [[N_MOD_VF]]
-; SVE-NEXT:    [[TMP3:%.*]] = trunc i64 [[TMP1]] to i32
-; SVE-NEXT:    [[TMP4:%.*]] = sub i32 [[TMP3]], 1
-; SVE-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <vscale x 2 x i64> poison, i64 0, i32 [[TMP4]]
+; SVE-NEXT:    [[TMP2:%.*]] = sub i64 [[TMP1]], 1
+; SVE-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <vscale x 2 x i64> poison, i64 0, i64 [[TMP2]]
 ; SVE-NEXT:    br label %[[VECTOR_BODY:.*]]
 ; SVE:       [[VECTOR_BODY]]:
 ; SVE-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY]] ]
@@ -286,7 +285,7 @@ define void @load_used_as_address_via_ptr_recurrence(ptr noalias %A, ptr noalias
 ; CHECK:       [[VECTOR_PH]]:
 ; CHECK-NEXT:    [[TMP0:%.*]] = and i64 [[N]], 1
 ; CHECK-NEXT:    [[N_VEC:%.*]] = sub i64 [[N]], [[TMP0]]
-; CHECK-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <2 x ptr> poison, ptr [[A]], i32 1
+; CHECK-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <2 x ptr> poison, ptr [[A]], i64 1
 ; CHECK-NEXT:    br label %[[VECTOR_BODY:.*]]
 ; CHECK:       [[VECTOR_BODY]]:
 ; CHECK-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY]] ]
@@ -344,9 +343,8 @@ define void @load_used_as_address_via_ptr_recurrence(ptr noalias %A, ptr noalias
 ; SVE:       [[VECTOR_PH]]:
 ; SVE-NEXT:    [[N_MOD_VF:%.*]] = urem i64 [[N]], [[TMP1]]
 ; SVE-NEXT:    [[N_VEC:%.*]] = sub i64 [[N]], [[N_MOD_VF]]
-; SVE-NEXT:    [[TMP3:%.*]] = trunc i64 [[TMP1]] to i32
-; SVE-NEXT:    [[TMP4:%.*]] = sub i32 [[TMP3]], 1
-; SVE-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <vscale x 2 x ptr> poison, ptr [[A]], i32 [[TMP4]]
+; SVE-NEXT:    [[TMP2:%.*]] = sub i64 [[TMP1]], 1
+; SVE-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <vscale x 2 x ptr> poison, ptr [[A]], i64 [[TMP2]]
 ; SVE-NEXT:    br label %[[VECTOR_BODY:.*]]
 ; SVE:       [[VECTOR_BODY]]:
 ; SVE-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY]] ]

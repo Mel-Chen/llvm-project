@@ -285,7 +285,7 @@ define void @first_order_recurrence_i64_scaled_load_and_store(ptr noalias %src, 
 ; CHECK-NEXT:    [[FIRST:%.*]] = load i64, ptr [[SRC]], align 8
 ; CHECK-NEXT:    br label %[[VECTOR_PH:.*]]
 ; CHECK:       [[VECTOR_PH]]:
-; CHECK-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <2 x i64> poison, i64 [[FIRST]], i32 1
+; CHECK-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <2 x i64> poison, i64 [[FIRST]], i64 1
 ; CHECK-NEXT:    br label %[[VECTOR_BODY:.*]]
 ; CHECK:       [[VECTOR_BODY]]:
 ; CHECK-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY]] ]
@@ -329,9 +329,8 @@ define void @first_order_recurrence_i64_scaled_load_and_store(ptr noalias %src, 
 ; CHECK-UF2-TF-NEXT:    [[TMP0:%.*]] = call i64 @llvm.vscale.i64()
 ; CHECK-UF2-TF-NEXT:    [[TMP1:%.*]] = shl nuw i64 [[TMP0]], 1
 ; CHECK-UF2-TF-NEXT:    [[TMP2:%.*]] = shl nuw i64 [[TMP0]], 2
-; CHECK-UF2-TF-NEXT:    [[TMP4:%.*]] = trunc i64 [[TMP1]] to i32
-; CHECK-UF2-TF-NEXT:    [[TMP5:%.*]] = sub i32 [[TMP4]], 1
-; CHECK-UF2-TF-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <vscale x 2 x i64> poison, i64 [[FIRST]], i32 [[TMP5]]
+; CHECK-UF2-TF-NEXT:    [[TMP3:%.*]] = sub i64 [[TMP1]], 1
+; CHECK-UF2-TF-NEXT:    [[VECTOR_RECUR_INIT:%.*]] = insertelement <vscale x 2 x i64> poison, i64 [[FIRST]], i64 [[TMP3]]
 ; CHECK-UF2-TF-NEXT:    [[ACTIVE_LANE_MASK_ENTRY:%.*]] = call <vscale x 4 x i1> @llvm.get.active.lane.mask.nxv4i1.i64(i64 0, i64 1024)
 ; CHECK-UF2-TF-NEXT:    [[TRIP_COUNT_MINUS_VF:%.*]] = call i64 @llvm.usub.sat.i64(i64 1024, i64 [[TMP2]])
 ; CHECK-UF2-TF-NEXT:    br label %[[VECTOR_BODY:.*]]

@@ -1024,12 +1024,10 @@ Value *VPInstruction::generate(VPTransformState &State,
     Value *Start = State.get(getOperand(0), /*IsScalar=*/true);
     if (State.VF.isScalar())
       return Start;
-    // TODO: Use the type of the second operand as index type.
-    Type *IdxTy = Builder.getInt32Ty();
-    Value *NumLanes = Builder.CreateZExtOrTrunc(
-        State.get(getOperand(1), /*IsScalar=*/true), IdxTy);
+    Value *NumLanes = State.get(getOperand(1), /*IsScalar=*/true);
     // TODO: Set nowrap flag for LastIdx.
-    Value *LastIdx = Builder.CreateSub(NumLanes, ConstantInt::get(IdxTy, 1));
+    Value *LastIdx =
+        Builder.CreateSub(NumLanes, ConstantInt::get(NumLanes->getType(), 1));
     return Builder.CreateInsertElement(
         PoisonValue::get(VectorType::get(Start->getType(), State.VF)), Start,
         LastIdx, Name);
