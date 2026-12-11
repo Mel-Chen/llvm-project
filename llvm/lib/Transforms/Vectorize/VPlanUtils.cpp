@@ -688,6 +688,21 @@ VPValue *vputils::findIncomingAliasMask(const VPlan &Plan) {
   return nullptr;
 }
 
+void vputils::forceScalarEpilogue(VPBasicBlock &MiddleVPBB) {
+  if (MiddleVPBB.getNumSuccessors() != 2)
+    return;
+  auto *LatchExitBB = cast<VPIRBasicBlock>(MiddleVPBB.getSuccessors()[0]);
+  assert(MiddleVPBB.getSuccessors()[1] ==
+             MiddleVPBB.getPlan()->getScalarPreheader() &&
+         "second successor must be scalar preheader");
+  for (VPIRPhi &ExitPhi : map_range(LatchExitBB->phis(), CastTo<VPIRPhi>))
+    ExitPhi.removeIncomingValueFor(&MiddleVPBB);
+  // The middle block only has a terminator once addMiddleCheck has run.
+  if (!MiddleVPBB.empty() && match(&MiddleVPBB.back(), m_BranchOnCond()))
+    MiddleVPBB.back().eraseFromParent();
+  VPBlockUtils::disconnectBlocks(&MiddleVPBB, LatchExitBB);
+}
+
 SmallVector<std::pair<VPBasicBlock *, VPIRBasicBlock *>>
 vputils::getEarlyExits(const VPlan &Plan, const VPBlockBase *MiddleVPBB) {
   SmallVector<std::pair<VPBasicBlock *, VPIRBasicBlock *>> Exits;

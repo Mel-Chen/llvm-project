@@ -194,6 +194,12 @@ VPValue *findIncomingAliasMask(const VPlan &Plan);
 SmallVector<std::pair<VPBasicBlock *, VPIRBasicBlock *>>
 getEarlyExits(const VPlan &Plan, const VPBlockBase *MiddleVPBB);
 
+/// Force the vector loop to always continue in the scalar epilogue: if
+/// \p MiddleVPBB has two successors (latch exit block and scalar preheader),
+/// disconnect it from the latch exit block, removing the corresponding exit phi
+/// operands and the middle block's terminator, if any.
+LLVM_ABI_FOR_TEST void forceScalarEpilogue(VPBasicBlock &MiddleVPBB);
+
 /// Create a scalar-iv-steps recipe over \p Plan's canonical IV for an
 /// induction of \p Kind with \p InductionOpcode / \p FPBinOp, start value \p
 /// StartV and step \p Step, truncated to \p ResultTy, inserting recipes via \p
