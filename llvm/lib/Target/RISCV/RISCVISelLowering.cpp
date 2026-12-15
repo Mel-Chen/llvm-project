@@ -17077,12 +17077,40 @@ SDValue RISCVTargetLowering::lowerVPStridedLoad(SDValue Op,
   return DAG.getMergeValues({Result, Chain}, DL);
 }
 
+static bool canLowerToUnorderedStridedStore(const VPStridedStoreSDNode &Node,
+                                            const SelectionDAG &DAG) {
+  SDValue Stride = Node.getStride();
+  KnownBits Known = DAG.computeKnownBits(Stride);
+  uint64_t EltBytes = Node.getMemoryVT().getScalarStoreSize();
+  // No byte is written simultaneously when the absolute value of the stride
+  // exceeds the written element size.
+  if (Known.isConstant() && Known.getConstant().abs().uge(EltBytes))
+    return true;
+  bool MultipleOfElt = Known.countMinTrailingZeros() >= Log2_64(EltBytes);
+  if (MultipleOfElt && DAG.isKnownNeverZero(Stride))
+    return true;
+
+  // Unordered access remains valid even if the stride may be 0, provided all
+  // stored values are the same and accesses are either completely disjoint or
+  // completely overlapping.
+  return MultipleOfElt && DAG.isSplatValue(Node.getValue());
+}
+
+/*static SDValue lowerOrderedStridedStore(VPStridedStoreSDNode &Node,
+                                        SelectionDAG &DAG) {
+    // Need to implement
+}*/
+
 SDValue RISCVTargetLowering::lowerVPStridedStore(SDValue Op,
                                                  SelectionDAG &DAG) const {
   SDLoc DL(Op);
   MVT XLenVT = Subtarget.getXLenVT();
 
   auto *VPNode = cast<VPStridedStoreSDNode>(Op);
+  if (!canLowerToUnorderedStridedStore(*VPNode, DAG))
+    //return lowerOrderedStridedStore(*VPNode, DAG);
+    return Op;
+
   SDValue StoreVal = VPNode->getValue();
   MVT VT = StoreVal.getSimpleValueType();
   MVT ContainerVT = VT;
