@@ -848,30 +848,42 @@ define <16 x i8> @test_nontemporal_vp_strided.load_v16i8_DEFAULT(ptr %p, i64 %st
 define void @test_nontemporal_vp_strided.store_v16i8_P1(<16 x i8> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v16i8_P1:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v16
+; CHECK-RV64V-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.p1
-; CHECK-RV64V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v16i8_P1:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v12
+; CHECK-RV32V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.p1
-; CHECK-RV32V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v16i8_P1:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v16
+; CHECK-RV64VC-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.p1
-; CHECK-RV64VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v16i8_P1:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v12
+; CHECK-RV32VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.p1
-; CHECK-RV32VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v16i8.i64(<16 x i8> %val, ptr %p, i64 %stride, <16 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !1
   ret void
@@ -881,30 +893,42 @@ define void @test_nontemporal_vp_strided.store_v16i8_P1(<16 x i8> %val, ptr %p, 
 define void @test_nontemporal_vp_strided.store_v16i8_PALL(<16 x i8> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v16i8_PALL:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v16
+; CHECK-RV64V-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.pall
-; CHECK-RV64V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v16i8_PALL:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v12
+; CHECK-RV32V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.pall
-; CHECK-RV32V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v16i8_PALL:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v16
+; CHECK-RV64VC-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.pall
-; CHECK-RV64VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v16i8_PALL:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v12
+; CHECK-RV32VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.pall
-; CHECK-RV32VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v16i8.i64(<16 x i8> %val, ptr %p, i64 %stride, <16 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !2
   ret void
@@ -914,30 +938,42 @@ define void @test_nontemporal_vp_strided.store_v16i8_PALL(<16 x i8> %val, ptr %p
 define void @test_nontemporal_vp_strided.store_v16i8_S1(<16 x i8> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v16i8_S1:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v16
+; CHECK-RV64V-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.s1
-; CHECK-RV64V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v16i8_S1:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v12
+; CHECK-RV32V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.s1
-; CHECK-RV32V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v16i8_S1:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v16
+; CHECK-RV64VC-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.s1
-; CHECK-RV64VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v16i8_S1:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v12
+; CHECK-RV32VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.s1
-; CHECK-RV32VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v16i8.i64(<16 x i8> %val, ptr %p, i64 %stride, <16 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !3
   ret void
@@ -947,30 +983,42 @@ define void @test_nontemporal_vp_strided.store_v16i8_S1(<16 x i8> %val, ptr %p, 
 define void @test_nontemporal_vp_strided.store_v16i8_ALL(<16 x i8> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v16i8_ALL:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v16
+; CHECK-RV64V-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v16i8_ALL:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v12
+; CHECK-RV32V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v16i8_ALL:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v16
+; CHECK-RV64VC-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v16i8_ALL:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v12
+; CHECK-RV32VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v16i8.i64(<16 x i8> %val, ptr %p, i64 %stride, <16 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !4
   ret void
@@ -979,30 +1027,42 @@ define void @test_nontemporal_vp_strided.store_v16i8_ALL(<16 x i8> %val, ptr %p,
 define void @test_nontemporal_vp_strided.store_v16i8_DEFAULT(<16 x i8> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v16i8_DEFAULT:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v16
+; CHECK-RV64V-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v16i8_DEFAULT:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v12
+; CHECK-RV32V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v16i8_DEFAULT:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e8, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v16
+; CHECK-RV64VC-NEXT:    vmul.vx v16, v16, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v16
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v16i8_DEFAULT:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e8, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v12
+; CHECK-RV32VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e8, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse8.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v12
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v16i8.i64(<16 x i8> %val, ptr %p, i64 %stride, <16 x i1> splat(i1 true), i32 %vl), !nontemporal !0
   ret void
@@ -1852,30 +1912,42 @@ define <8 x i16> @test_nontemporal_vp_strided.load_v8i16_DEFAULT(ptr %p, i64 %st
 define void @test_nontemporal_vp_strided.store_v8i16_P1(<8 x i16> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v8i16_P1:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v12
+; CHECK-RV64V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.p1
-; CHECK-RV64V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v8i16_P1:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v10
+; CHECK-RV32V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.p1
-; CHECK-RV32V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v8i16_P1:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v12
+; CHECK-RV64VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.p1
-; CHECK-RV64VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v8i16_P1:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v10
+; CHECK-RV32VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.p1
-; CHECK-RV32VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i16.i64(<8 x i16> %val, ptr %p, i64 %stride, <8 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !1
   ret void
@@ -1885,30 +1957,42 @@ define void @test_nontemporal_vp_strided.store_v8i16_P1(<8 x i16> %val, ptr %p, 
 define void @test_nontemporal_vp_strided.store_v8i16_PALL(<8 x i16> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v8i16_PALL:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v12
+; CHECK-RV64V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.pall
-; CHECK-RV64V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v8i16_PALL:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v10
+; CHECK-RV32V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.pall
-; CHECK-RV32V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v8i16_PALL:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v12
+; CHECK-RV64VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.pall
-; CHECK-RV64VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v8i16_PALL:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v10
+; CHECK-RV32VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.pall
-; CHECK-RV32VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i16.i64(<8 x i16> %val, ptr %p, i64 %stride, <8 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !2
   ret void
@@ -1918,30 +2002,42 @@ define void @test_nontemporal_vp_strided.store_v8i16_PALL(<8 x i16> %val, ptr %p
 define void @test_nontemporal_vp_strided.store_v8i16_S1(<8 x i16> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v8i16_S1:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v12
+; CHECK-RV64V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.s1
-; CHECK-RV64V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v8i16_S1:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v10
+; CHECK-RV32V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.s1
-; CHECK-RV32V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v8i16_S1:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v12
+; CHECK-RV64VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.s1
-; CHECK-RV64VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v8i16_S1:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v10
+; CHECK-RV32VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.s1
-; CHECK-RV32VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i16.i64(<8 x i16> %val, ptr %p, i64 %stride, <8 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !3
   ret void
@@ -1951,30 +2047,42 @@ define void @test_nontemporal_vp_strided.store_v8i16_S1(<8 x i16> %val, ptr %p, 
 define void @test_nontemporal_vp_strided.store_v8i16_ALL(<8 x i16> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v8i16_ALL:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v12
+; CHECK-RV64V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v8i16_ALL:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v10
+; CHECK-RV32V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v8i16_ALL:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v12
+; CHECK-RV64VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v8i16_ALL:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v10
+; CHECK-RV32VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i16.i64(<8 x i16> %val, ptr %p, i64 %stride, <8 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !4
   ret void
@@ -1983,30 +2091,42 @@ define void @test_nontemporal_vp_strided.store_v8i16_ALL(<8 x i16> %val, ptr %p,
 define void @test_nontemporal_vp_strided.store_v8i16_DEFAULT(<8 x i16> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v8i16_DEFAULT:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v12
+; CHECK-RV64V-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v8i16_DEFAULT:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v10
+; CHECK-RV32V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v8i16_DEFAULT:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v12
+; CHECK-RV64VC-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v12
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v8i16_DEFAULT:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e16, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v10
+; CHECK-RV32VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse16.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v10
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i16.i64(<8 x i16> %val, ptr %p, i64 %stride, <8 x i1> splat(i1 true), i32 %vl), !nontemporal !0
   ret void
@@ -2846,30 +2966,40 @@ define <4 x i32> @test_nontemporal_vp_strided.load_v4i32_DEFAULT(ptr %p, i64 %st
 define void @test_nontemporal_vp_strided.store_v4i32_P1(<4 x i32> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v4i32_P1:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v10
+; CHECK-RV64V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.p1
-; CHECK-RV64V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v4i32_P1:
 ; CHECK-RV32V:       # %bb.0:
 ; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32V-NEXT:    ntl.p1
-; CHECK-RV32V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v4i32_P1:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v10
+; CHECK-RV64VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.p1
-; CHECK-RV64VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v4i32_P1:
 ; CHECK-RV32VC:       # %bb.0:
 ; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32VC-NEXT:    c.ntl.p1
-; CHECK-RV32VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i32.i64(<4 x i32> %val, ptr %p, i64 %stride, <4 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !1
   ret void
@@ -2879,30 +3009,40 @@ define void @test_nontemporal_vp_strided.store_v4i32_P1(<4 x i32> %val, ptr %p, 
 define void @test_nontemporal_vp_strided.store_v4i32_PALL(<4 x i32> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v4i32_PALL:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v10
+; CHECK-RV64V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.pall
-; CHECK-RV64V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v4i32_PALL:
 ; CHECK-RV32V:       # %bb.0:
 ; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32V-NEXT:    ntl.pall
-; CHECK-RV32V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v4i32_PALL:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v10
+; CHECK-RV64VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.pall
-; CHECK-RV64VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v4i32_PALL:
 ; CHECK-RV32VC:       # %bb.0:
 ; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32VC-NEXT:    c.ntl.pall
-; CHECK-RV32VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i32.i64(<4 x i32> %val, ptr %p, i64 %stride, <4 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !2
   ret void
@@ -2912,30 +3052,40 @@ define void @test_nontemporal_vp_strided.store_v4i32_PALL(<4 x i32> %val, ptr %p
 define void @test_nontemporal_vp_strided.store_v4i32_S1(<4 x i32> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v4i32_S1:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v10
+; CHECK-RV64V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.s1
-; CHECK-RV64V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v4i32_S1:
 ; CHECK-RV32V:       # %bb.0:
 ; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32V-NEXT:    ntl.s1
-; CHECK-RV32V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v4i32_S1:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v10
+; CHECK-RV64VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.s1
-; CHECK-RV64VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v4i32_S1:
 ; CHECK-RV32VC:       # %bb.0:
 ; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32VC-NEXT:    c.ntl.s1
-; CHECK-RV32VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i32.i64(<4 x i32> %val, ptr %p, i64 %stride, <4 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !3
   ret void
@@ -2945,30 +3095,40 @@ define void @test_nontemporal_vp_strided.store_v4i32_S1(<4 x i32> %val, ptr %p, 
 define void @test_nontemporal_vp_strided.store_v4i32_ALL(<4 x i32> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v4i32_ALL:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v10
+; CHECK-RV64V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v4i32_ALL:
 ; CHECK-RV32V:       # %bb.0:
 ; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v4i32_ALL:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v10
+; CHECK-RV64VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v4i32_ALL:
 ; CHECK-RV32VC:       # %bb.0:
 ; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i32.i64(<4 x i32> %val, ptr %p, i64 %stride, <4 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !4
   ret void
@@ -2977,30 +3137,40 @@ define void @test_nontemporal_vp_strided.store_v4i32_ALL(<4 x i32> %val, ptr %p,
 define void @test_nontemporal_vp_strided.store_v4i32_DEFAULT(<4 x i32> %val, ptr %p, i64 %stride, i32 zeroext %vl) {
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v4i32_DEFAULT:
 ; CHECK-RV64V:       # %bb.0:
-; CHECK-RV64V-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v10
+; CHECK-RV64V-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64V-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v4i32_DEFAULT:
 ; CHECK-RV32V:       # %bb.0:
 ; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v4i32_DEFAULT:
 ; CHECK-RV64VC:       # %bb.0:
-; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v10
+; CHECK-RV64VC-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64VC-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v10
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v4i32_DEFAULT:
 ; CHECK-RV32VC:       # %bb.0:
 ; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse32.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i32.i64(<4 x i32> %val, ptr %p, i64 %stride, <4 x i1> splat(i1 true), i32 %vl), !nontemporal !0
   ret void
@@ -3841,29 +4011,39 @@ define void @test_nontemporal_vp_strided.store_v2i64_P1(<2 x i64> %val, ptr %p, 
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v2i64_P1:
 ; CHECK-RV64V:       # %bb.0:
 ; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v9
+; CHECK-RV64V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64V-NEXT:    ntl.p1
-; CHECK-RV64V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v2i64_P1:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.p1
-; CHECK-RV32V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v2i64_P1:
 ; CHECK-RV64VC:       # %bb.0:
 ; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v9
+; CHECK-RV64VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64VC-NEXT:    c.ntl.p1
-; CHECK-RV64VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v2i64_P1:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.p1
-; CHECK-RV32VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i64.i64(<2 x i64> %val, ptr %p, i64 %stride, <2 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !1
   ret void
@@ -3874,29 +4054,39 @@ define void @test_nontemporal_vp_strided.store_v2i64_PALL(<2 x i64> %val, ptr %p
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v2i64_PALL:
 ; CHECK-RV64V:       # %bb.0:
 ; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v9
+; CHECK-RV64V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64V-NEXT:    ntl.pall
-; CHECK-RV64V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v2i64_PALL:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.pall
-; CHECK-RV32V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v2i64_PALL:
 ; CHECK-RV64VC:       # %bb.0:
 ; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v9
+; CHECK-RV64VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64VC-NEXT:    c.ntl.pall
-; CHECK-RV64VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v2i64_PALL:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.pall
-; CHECK-RV32VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i64.i64(<2 x i64> %val, ptr %p, i64 %stride, <2 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !2
   ret void
@@ -3907,29 +4097,39 @@ define void @test_nontemporal_vp_strided.store_v2i64_S1(<2 x i64> %val, ptr %p, 
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v2i64_S1:
 ; CHECK-RV64V:       # %bb.0:
 ; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v9
+; CHECK-RV64V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64V-NEXT:    ntl.s1
-; CHECK-RV64V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v2i64_S1:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.s1
-; CHECK-RV32V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v2i64_S1:
 ; CHECK-RV64VC:       # %bb.0:
 ; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v9
+; CHECK-RV64VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64VC-NEXT:    c.ntl.s1
-; CHECK-RV64VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v2i64_S1:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.s1
-; CHECK-RV32VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i64.i64(<2 x i64> %val, ptr %p, i64 %stride, <2 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !3
   ret void
@@ -3940,29 +4140,39 @@ define void @test_nontemporal_vp_strided.store_v2i64_ALL(<2 x i64> %val, ptr %p,
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v2i64_ALL:
 ; CHECK-RV64V:       # %bb.0:
 ; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v9
+; CHECK-RV64V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v2i64_ALL:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v2i64_ALL:
 ; CHECK-RV64VC:       # %bb.0:
 ; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v9
+; CHECK-RV64VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v2i64_ALL:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i64.i64(<2 x i64> %val, ptr %p, i64 %stride, <2 x i1> splat(i1 true), i32 %vl), !nontemporal !0, !riscv-nontemporal-domain !4
   ret void
@@ -3972,29 +4182,39 @@ define void @test_nontemporal_vp_strided.store_v2i64_DEFAULT(<2 x i64> %val, ptr
 ; CHECK-RV64V-LABEL: test_nontemporal_vp_strided.store_v2i64_DEFAULT:
 ; CHECK-RV64V:       # %bb.0:
 ; CHECK-RV64V-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64V-NEXT:    vid.v v9
+; CHECK-RV64V-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64V-NEXT:    ntl.all
-; CHECK-RV64V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64V-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64V-NEXT:    ret
 ;
 ; CHECK-RV32V-LABEL: test_nontemporal_vp_strided.store_v2i64_DEFAULT:
 ; CHECK-RV32V:       # %bb.0:
-; CHECK-RV32V-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32V-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32V-NEXT:    vid.v v9
+; CHECK-RV32V-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32V-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32V-NEXT:    ntl.all
-; CHECK-RV32V-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32V-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32V-NEXT:    ret
 ;
 ; CHECK-RV64VC-LABEL: test_nontemporal_vp_strided.store_v2i64_DEFAULT:
 ; CHECK-RV64VC:       # %bb.0:
 ; CHECK-RV64VC-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64VC-NEXT:    vid.v v9
+; CHECK-RV64VC-NEXT:    vmul.vx v9, v9, a1
 ; CHECK-RV64VC-NEXT:    c.ntl.all
-; CHECK-RV64VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV64VC-NEXT:    vsoxei64.v v8, (a0), v9
 ; CHECK-RV64VC-NEXT:    ret
 ;
 ; CHECK-RV32VC-LABEL: test_nontemporal_vp_strided.store_v2i64_DEFAULT:
 ; CHECK-RV32VC:       # %bb.0:
-; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e64, m1, ta, ma
+; CHECK-RV32VC-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32VC-NEXT:    vid.v v9
+; CHECK-RV32VC-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32VC-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
 ; CHECK-RV32VC-NEXT:    c.ntl.all
-; CHECK-RV32VC-NEXT:    vsse64.v v8, (a0), a1
+; CHECK-RV32VC-NEXT:    vsoxei32.v v8, (a0), v9
 ; CHECK-RV32VC-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i64.i64(<2 x i64> %val, ptr %p, i64 %stride, <2 x i1> splat(i1 true), i32 %vl), !nontemporal !0
   ret void

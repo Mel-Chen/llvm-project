@@ -13,21 +13,45 @@
 ; RUN:   | FileCheck %s --check-prefixes=CHECK,CHECK-RV64
 
 define void @strided_vpstore_v2i8_i8(<2 x i8> %val, ptr %ptr, i8 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i8_i8:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e8, mf8, ta, ma
-; CHECK-NEXT:    vsse8.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i8_i8:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i8_i8:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i8.p0.i8(<2 x i8> %val, ptr %ptr, i8 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v2i8_i16(<2 x i8> %val, ptr %ptr, i16 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i8_i16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e8, mf8, ta, ma
-; CHECK-NEXT:    vsse8.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i8_i16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i8_i16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i8.p0.i16(<2 x i8> %val, ptr %ptr, i16 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
@@ -35,45 +59,87 @@ define void @strided_vpstore_v2i8_i16(<2 x i8> %val, ptr %ptr, i16 signext %stri
 define void @strided_vpstore_v2i8_i64(<2 x i8> %val, ptr %ptr, i64 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
 ; CHECK-RV32-LABEL: strided_vpstore_v2i8_i64:
 ; CHECK-RV32:       # %bb.0:
-; CHECK-RV32-NEXT:    vsetvli zero, a3, e8, mf8, ta, ma
-; CHECK-RV32-NEXT:    vsse8.v v8, (a0), a1, v0.t
+; CHECK-RV32-NEXT:    vsetvli zero, a3, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
 ; CHECK-RV32-NEXT:    ret
 ;
 ; CHECK-RV64-LABEL: strided_vpstore_v2i8_i64:
 ; CHECK-RV64:       # %bb.0:
-; CHECK-RV64-NEXT:    vsetvli zero, a2, e8, mf8, ta, ma
-; CHECK-RV64-NEXT:    vsse8.v v8, (a0), a1, v0.t
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
 ; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i8.p0.i64(<2 x i8> %val, ptr %ptr, i64 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v2i8(<2 x i8> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i8:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e8, mf8, ta, ma
-; CHECK-NEXT:    vsse8.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i8:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i8:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i8.p0.i32(<2 x i8> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v4i8(<4 x i8> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4i8:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e8, mf4, ta, ma
-; CHECK-NEXT:    vsse8.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4i8:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf4, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4i8:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf4, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i8.p0.i32(<4 x i8> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v8i8(<8 x i8> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8i8:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e8, mf2, ta, ma
-; CHECK-NEXT:    vsse8.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8i8:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf2, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8i8:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i8.p0.i32(<8 x i8> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
@@ -89,31 +155,67 @@ define void @strided_vpstore_v8i8_unit_stride(<8 x i8> %val, ptr %ptr, <8 x i1> 
 }
 
 define void @strided_vpstore_v2i16(<2 x i16> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, mf4, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, mf4, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, mf4, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i16.p0.i32(<2 x i16> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v4i16(<4 x i16> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4i16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, mf2, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4i16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, mf2, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4i16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, mf2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i16.p0.i32(<4 x i16> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v8i16(<8 x i16> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8i16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8i16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8i16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i16.p0.i32(<8 x i16> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
@@ -129,21 +231,43 @@ define void @strided_vpstore_v8i16_unit_stride(<8 x i16> %val, ptr %ptr, <8 x i1
 }
 
 define void @strided_vpstore_v2i32(<2 x i32> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, mf2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i32.p0.i32(<2 x i32> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v4i32(<4 x i32> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4i32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4i32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4i32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i32.p0.i32(<4 x i32> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
@@ -159,21 +283,43 @@ define void @strided_vpstore_v4i32_unit_stride(<4 x i32> %val, ptr %ptr, <4 x i1
 }
 
 define void @strided_vpstore_v8i32(<8 x i32> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8i32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8i32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8i32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, m2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i32.p0.i32(<8 x i32> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v2i64(<2 x i64> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i64.p0.i32(<2 x i64> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
@@ -189,51 +335,109 @@ define void @strided_vpstore_v2i64_unit_stride(<2 x i64> %val, ptr %ptr, <2 x i1
 }
 
 define void @strided_vpstore_v4i64(<4 x i64> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4i64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4i64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m2, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4i64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4i64.p0.i32(<4 x i64> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v8i64(<8 x i64> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8i64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8i64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v12
+; CHECK-RV32-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m4, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v12, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8i64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8i64.p0.i32(<8 x i64> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v2bf16(<2 x bfloat> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2bf16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, mf4, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2bf16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, mf4, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2bf16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, mf4, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2bf16.p0.i32(<2 x bfloat> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v4bf16(<4 x bfloat> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4bf16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, mf2, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4bf16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, mf2, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4bf16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, mf2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4bf16.p0.i32(<4 x bfloat> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v8bf16(<8 x bfloat> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8bf16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8bf16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8bf16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8bf16.p0.i32(<8 x bfloat> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
@@ -249,31 +453,67 @@ define void @strided_vpstore_v8bf16_unit_stride(<8 x bfloat> %val, ptr %ptr, <8 
 }
 
 define void @strided_vpstore_v2f16(<2 x half> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2f16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, mf4, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2f16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, mf4, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2f16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, mf4, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2f16.p0.i32(<2 x half> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v4f16(<4 x half> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4f16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, mf2, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4f16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, mf2, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4f16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, mf2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4f16.p0.i32(<4 x half> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v8f16(<8 x half> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8f16:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e16, m1, ta, ma
-; CHECK-NEXT:    vsse16.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8f16:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8f16:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e16, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8f16.p0.i32(<8 x half> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
@@ -289,21 +529,43 @@ define void @strided_vpstore_v8f16_unit_stride(<8 x half> %val, ptr %ptr, <8 x i
 }
 
 define void @strided_vpstore_v2f32(<2 x float> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2f32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2f32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2f32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, mf2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2f32.p0.i32(<2 x float> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v4f32(<4 x float> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4f32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4f32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4f32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4f32.p0.i32(<4 x float> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
@@ -319,21 +581,43 @@ define void @strided_vpstore_v4f32_unit_stride(<4 x float> %val, ptr %ptr, <4 x 
 }
 
 define void @strided_vpstore_v8f32(<8 x float> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8f32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8f32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8f32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, m2, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8f32.p0.i32(<8 x float> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v2f64(<2 x double> %val, ptr %ptr, i32 signext %stride, <2 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2f64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2f64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m1, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2f64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2f64.p0.i32(<2 x double> %val, ptr %ptr, i32 %stride, <2 x i1> %m, i32 %evl)
   ret void
 }
@@ -349,103 +633,243 @@ define void @strided_vpstore_v2f64_unit_stride(<2 x double> %val, ptr %ptr, <2 x
 }
 
 define void @strided_vpstore_v4f64(<4 x double> %val, ptr %ptr, i32 signext %stride, <4 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v4f64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v4f64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v10
+; CHECK-RV32-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m2, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v10, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v4f64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v4f64.p0.i32(<4 x double> %val, ptr %ptr, i32 %stride, <4 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v8f64(<8 x double> %val, ptr %ptr, i32 signext %stride, <8 x i1> %m, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v8f64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v8f64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v12
+; CHECK-RV32-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m4, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v12, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v8f64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m4, ta, ma
+; CHECK-RV64-NEXT:    vid.v v12
+; CHECK-RV64-NEXT:    vmul.vx v12, v12, a1
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v12, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v8f64.p0.i32(<8 x double> %val, ptr %ptr, i32 %stride, <8 x i1> %m, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v2i8_allones_mask(<2 x i8> %val, ptr %ptr, i32 signext %stride, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v2i8_allones_mask:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e8, mf8, ta, ma
-; CHECK-NEXT:    vsse8.v v8, (a0), a1
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v2i8_allones_mask:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, mf2, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v2i8_allones_mask:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m1, ta, ma
+; CHECK-RV64-NEXT:    vid.v v9
+; CHECK-RV64-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e8, mf8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v9
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v2i8.p0.i32(<2 x i8> %val, ptr %ptr, i32 %stride, <2 x i1> splat (i1 true), i32 %evl)
   ret void
 }
 
 ; Widening
 define void @strided_vpstore_v3f32(<3 x float> %v, ptr %ptr, i32 signext %stride, <3 x i1> %mask, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v3f32:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v3f32:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v3f32:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10, v0.t
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v3f32.p0.i32(<3 x float> %v, ptr %ptr, i32 %stride, <3 x i1> %mask, i32 %evl)
   ret void
 }
 
 define void @strided_vpstore_v3f32_allones_mask(<3 x float> %v, ptr %ptr, i32 signext %stride, i32 zeroext %evl) {
-; CHECK-LABEL: strided_vpstore_v3f32_allones_mask:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
-; CHECK-NEXT:    vsse32.v v8, (a0), a1
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_vpstore_v3f32_allones_mask:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m1, ta, ma
+; CHECK-RV32-NEXT:    vid.v v9
+; CHECK-RV32-NEXT:    vmul.vx v9, v9, a1
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v9
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_vpstore_v3f32_allones_mask:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m2, ta, ma
+; CHECK-RV64-NEXT:    vid.v v10
+; CHECK-RV64-NEXT:    vmul.vx v10, v10, a1
+; CHECK-RV64-NEXT:    vsetvli zero, zero, e32, m1, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v10
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v3f32.p0.i32(<3 x float> %v, ptr %ptr, i32 %stride, <3 x i1> splat (i1 true), i32 %evl)
   ret void
 }
 
 ; Splitting
 define void @strided_store_v32f64(<32 x double> %v, ptr %ptr, i32 signext %stride, <32 x i1> %mask, i32 zeroext %evl) {
-; CHECK-LABEL: strided_store_v32f64:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    li a4, 16
-; CHECK-NEXT:    mv a3, a2
-; CHECK-NEXT:    bltu a2, a4, .LBB38_2
-; CHECK-NEXT:  # %bb.1:
-; CHECK-NEXT:    li a3, 16
-; CHECK-NEXT:  .LBB38_2:
-; CHECK-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1, v0.t
-; CHECK-NEXT:    vsetivli zero, 2, e8, mf4, ta, ma
-; CHECK-NEXT:    vslidedown.vi v0, v0, 2
-; CHECK-NEXT:    mul a3, a3, a1
-; CHECK-NEXT:    addi a4, a2, -16
-; CHECK-NEXT:    sltu a2, a2, a4
-; CHECK-NEXT:    addi a2, a2, -1
-; CHECK-NEXT:    add a0, a0, a3
-; CHECK-NEXT:    and a2, a2, a4
-; CHECK-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
-; CHECK-NEXT:    vsse64.v v16, (a0), a1, v0.t
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_store_v32f64:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    li a4, 16
+; CHECK-RV32-NEXT:    mv a3, a2
+; CHECK-RV32-NEXT:    bltu a2, a4, .LBB38_2
+; CHECK-RV32-NEXT:  # %bb.1:
+; CHECK-RV32-NEXT:    li a3, 16
+; CHECK-RV32-NEXT:  .LBB38_2:
+; CHECK-RV32-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32-NEXT:    vid.v v24
+; CHECK-RV32-NEXT:    vmul.vx v24, v24, a1
+; CHECK-RV32-NEXT:    addi a4, a2, -16
+; CHECK-RV32-NEXT:    sltu a2, a2, a4
+; CHECK-RV32-NEXT:    addi a2, a2, -1
+; CHECK-RV32-NEXT:    and a2, a2, a4
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m4, ta, ma
+; CHECK-RV32-NEXT:    vid.v v28
+; CHECK-RV32-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v24, v0.t
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m4, ta, ma
+; CHECK-RV32-NEXT:    vmul.vx v8, v28, a1
+; CHECK-RV32-NEXT:    vsetivli zero, 2, e8, mf4, ta, ma
+; CHECK-RV32-NEXT:    vslidedown.vi v0, v0, 2
+; CHECK-RV32-NEXT:    mul a1, a3, a1
+; CHECK-RV32-NEXT:    add a0, a0, a1
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v16, (a0), v8, v0.t
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_store_v32f64:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    addi sp, sp, -16
+; CHECK-RV64-NEXT:    .cfi_def_cfa_offset 16
+; CHECK-RV64-NEXT:    csrr a3, vlenb
+; CHECK-RV64-NEXT:    slli a3, a3, 3
+; CHECK-RV64-NEXT:    sub sp, sp, a3
+; CHECK-RV64-NEXT:    .cfi_escape 0x0f, 0x0d, 0x72, 0x00, 0x11, 0x10, 0x22, 0x11, 0x08, 0x92, 0xa2, 0x38, 0x00, 0x1e, 0x22 # sp + 16 + 8 * vlenb
+; CHECK-RV64-NEXT:    addi a3, sp, 16
+; CHECK-RV64-NEXT:    vs8r.v v16, (a3) # vscale x 64-byte Folded Spill
+; CHECK-RV64-NEXT:    li a4, 16
+; CHECK-RV64-NEXT:    mv a3, a2
+; CHECK-RV64-NEXT:    bltu a2, a4, .LBB38_2
+; CHECK-RV64-NEXT:  # %bb.1:
+; CHECK-RV64-NEXT:    li a3, 16
+; CHECK-RV64-NEXT:  .LBB38_2:
+; CHECK-RV64-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vid.v v24
+; CHECK-RV64-NEXT:    vmul.vx v16, v24, a1
+; CHECK-RV64-NEXT:    addi a4, a2, -16
+; CHECK-RV64-NEXT:    sltu a2, a2, a4
+; CHECK-RV64-NEXT:    addi a2, a2, -1
+; CHECK-RV64-NEXT:    and a2, a2, a4
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vid.v v24
+; CHECK-RV64-NEXT:    vmul.vx v24, v24, a1
+; CHECK-RV64-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v16, v0.t
+; CHECK-RV64-NEXT:    vsetivli zero, 2, e8, mf4, ta, ma
+; CHECK-RV64-NEXT:    vslidedown.vi v0, v0, 2
+; CHECK-RV64-NEXT:    mul a1, a3, a1
+; CHECK-RV64-NEXT:    add a0, a0, a1
+; CHECK-RV64-NEXT:    addi a1, sp, 16
+; CHECK-RV64-NEXT:    vl8r.v v8, (a1) # vscale x 64-byte Folded Reload
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v24, v0.t
+; CHECK-RV64-NEXT:    csrr a0, vlenb
+; CHECK-RV64-NEXT:    slli a0, a0, 3
+; CHECK-RV64-NEXT:    add sp, sp, a0
+; CHECK-RV64-NEXT:    .cfi_def_cfa sp, 16
+; CHECK-RV64-NEXT:    addi sp, sp, 16
+; CHECK-RV64-NEXT:    .cfi_def_cfa_offset 0
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v32f64.p0.i32(<32 x double> %v, ptr %ptr, i32 %stride, <32 x i1> %mask, i32 %evl)
   ret void
 }
 
 define void @strided_store_v32f64_allones_mask(<32 x double> %v, ptr %ptr, i32 signext %stride, i32 zeroext %evl) {
-; CHECK-LABEL: strided_store_v32f64_allones_mask:
-; CHECK:       # %bb.0:
-; CHECK-NEXT:    li a4, 16
-; CHECK-NEXT:    mv a3, a2
-; CHECK-NEXT:    bltu a2, a4, .LBB39_2
-; CHECK-NEXT:  # %bb.1:
-; CHECK-NEXT:    li a3, 16
-; CHECK-NEXT:  .LBB39_2:
-; CHECK-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
-; CHECK-NEXT:    vsse64.v v8, (a0), a1
-; CHECK-NEXT:    mul a3, a3, a1
-; CHECK-NEXT:    addi a4, a2, -16
-; CHECK-NEXT:    sltu a2, a2, a4
-; CHECK-NEXT:    addi a2, a2, -1
-; CHECK-NEXT:    add a0, a0, a3
-; CHECK-NEXT:    and a2, a2, a4
-; CHECK-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
-; CHECK-NEXT:    vsse64.v v16, (a0), a1
-; CHECK-NEXT:    ret
+; CHECK-RV32-LABEL: strided_store_v32f64_allones_mask:
+; CHECK-RV32:       # %bb.0:
+; CHECK-RV32-NEXT:    li a4, 16
+; CHECK-RV32-NEXT:    mv a3, a2
+; CHECK-RV32-NEXT:    bltu a2, a4, .LBB39_2
+; CHECK-RV32-NEXT:  # %bb.1:
+; CHECK-RV32-NEXT:    li a3, 16
+; CHECK-RV32-NEXT:  .LBB39_2:
+; CHECK-RV32-NEXT:    vsetvli zero, a3, e32, m4, ta, ma
+; CHECK-RV32-NEXT:    vid.v v24
+; CHECK-RV32-NEXT:    vmul.vx v24, v24, a1
+; CHECK-RV32-NEXT:    addi a4, a2, -16
+; CHECK-RV32-NEXT:    sltu a2, a2, a4
+; CHECK-RV32-NEXT:    addi a2, a2, -1
+; CHECK-RV32-NEXT:    and a2, a2, a4
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m4, ta, ma
+; CHECK-RV32-NEXT:    vid.v v28
+; CHECK-RV32-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v8, (a0), v24
+; CHECK-RV32-NEXT:    vsetvli zero, a2, e32, m4, ta, ma
+; CHECK-RV32-NEXT:    vmul.vx v8, v28, a1
+; CHECK-RV32-NEXT:    mul a1, a3, a1
+; CHECK-RV32-NEXT:    add a0, a0, a1
+; CHECK-RV32-NEXT:    vsetvli zero, zero, e64, m8, ta, ma
+; CHECK-RV32-NEXT:    vsoxei32.v v16, (a0), v8
+; CHECK-RV32-NEXT:    ret
+;
+; CHECK-RV64-LABEL: strided_store_v32f64_allones_mask:
+; CHECK-RV64:       # %bb.0:
+; CHECK-RV64-NEXT:    li a4, 16
+; CHECK-RV64-NEXT:    mv a3, a2
+; CHECK-RV64-NEXT:    bltu a2, a4, .LBB39_2
+; CHECK-RV64-NEXT:  # %bb.1:
+; CHECK-RV64-NEXT:    li a3, 16
+; CHECK-RV64-NEXT:  .LBB39_2:
+; CHECK-RV64-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vid.v v24
+; CHECK-RV64-NEXT:    vmul.vx v24, v24, a1
+; CHECK-RV64-NEXT:    addi a4, a2, -16
+; CHECK-RV64-NEXT:    sltu a2, a2, a4
+; CHECK-RV64-NEXT:    addi a2, a2, -1
+; CHECK-RV64-NEXT:    and a2, a2, a4
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vid.v v0
+; CHECK-RV64-NEXT:    vmul.vx v0, v0, a1
+; CHECK-RV64-NEXT:    vsetvli zero, a3, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v8, (a0), v24
+; CHECK-RV64-NEXT:    mul a1, a3, a1
+; CHECK-RV64-NEXT:    add a0, a0, a1
+; CHECK-RV64-NEXT:    vsetvli zero, a2, e64, m8, ta, ma
+; CHECK-RV64-NEXT:    vsoxei64.v v16, (a0), v0
+; CHECK-RV64-NEXT:    ret
   call void @llvm.experimental.vp.strided.store.v32f64.p0.i32(<32 x double> %v, ptr %ptr, i32 %stride, <32 x i1> splat (i1 true), i32 %evl)
   ret void
 }
