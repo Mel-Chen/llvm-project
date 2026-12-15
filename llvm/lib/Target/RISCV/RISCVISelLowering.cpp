@@ -17101,6 +17101,11 @@ static SDValue lowerOrderedStridedStore(VPStridedStoreSDNode &Node,
                                         const RISCVSubtarget &Subtarget) {
   SDLoc DL(&Node);
   MVT XLenVT = Subtarget.getXLenVT();
+  // FIXME: If the target does not support XLenVT vector elements, this falls
+  // back to vsse, which is wrong if lanes overlap. Change to
+  // reportFatalUsageError after we fix RISCVGatherScatterLowering.
+  if (!Subtarget.getTargetLowering()->isLegalElementTypeForRVV(XLenVT))
+    return SDValue();
 
   SDValue Mask = Node.getMask();
   SDValue Val = Node.getValue();
@@ -17149,7 +17154,8 @@ SDValue RISCVTargetLowering::lowerVPStridedStore(SDValue Op,
 
   auto *VPNode = cast<VPStridedStoreSDNode>(Op);
   if (!canLowerToUnorderedStridedStore(*VPNode, DAG))
-    return lowerOrderedStridedStore(*VPNode, DAG, Subtarget);
+    if (SDValue N = lowerOrderedStridedStore(*VPNode, DAG, Subtarget))
+      return N;
 
   SDValue StoreVal = VPNode->getValue();
   MVT VT = StoreVal.getSimpleValueType();
