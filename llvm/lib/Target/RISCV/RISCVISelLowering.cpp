@@ -17096,10 +17096,42 @@ static bool canLowerToUnorderedStridedStore(const VPStridedStoreSDNode &Node,
   return MultipleOfElt && DAG.isSplatValue(Node.getValue());
 }
 
-/*static SDValue lowerOrderedStridedStore(VPStridedStoreSDNode &Node,
-                                        SelectionDAG &DAG) {
-    // Need to implement
-}*/
+static SDValue lowerOrderedStridedStore(VPStridedStoreSDNode &Node,
+                                        SelectionDAG &DAG,
+                                        const RISCVSubtarget &Subtarget) {
+  SDLoc DL(&Node);
+  MVT XLenVT = Subtarget.getXLenVT();
+
+  SDValue Mask = Node.getMask();
+  SDValue Val = Node.getValue();
+  SDValue VL = Node.getVectorLength();
+
+  MVT VT = Val.getSimpleValueType();
+  MVT IndexVT = VT.changeVectorElementType(XLenVT);
+  SDValue AllOnesMask = getAllOnesMask(IndexVT, VL, DL, DAG);
+  SDValue StepVec = DAG.getNode(RISCVISD::VID_VL, DL, IndexVT, AllOnesMask, VL);
+  assert(Node.getStride().getValueType() == XLenVT && "Unexpected stride type");
+  SDValue SplatStride =
+      DAG.getNode(RISCVISD::VMV_V_X_VL, DL, IndexVT, DAG.getUNDEF(IndexVT),
+                  Node.getStride(), VL);
+  SDValue Index =
+      DAG.getNode(RISCVISD::MUL_VL, DL, IndexVT, StepVec, SplatStride,
+                  DAG.getUNDEF(IndexVT), AllOnesMask, VL);
+
+  bool IsUnmasked = ISD::isConstantSplatVectorAllOnes(Mask);
+  unsigned IntID =
+      IsUnmasked ? Intrinsic::riscv_vsoxei : Intrinsic::riscv_vsoxei_mask;
+  SmallVector<SDValue, 8> Ops{Node.getChain(),
+                              DAG.getTargetConstant(IntID, DL, XLenVT), Val,
+                              Node.getBasePtr(), Index};
+  if (!IsUnmasked)
+    Ops.push_back(Mask);
+  Ops.push_back(VL);
+
+  return DAG.getMemIntrinsicNode(ISD::INTRINSIC_VOID, DL,
+                                 DAG.getVTList(MVT::Other), Ops,
+                                 Node.getMemoryVT(), Node.getMemOperand());
+}
 
 SDValue RISCVTargetLowering::lowerVPStridedStore(SDValue Op,
                                                  SelectionDAG &DAG) const {
@@ -17108,8 +17140,7 @@ SDValue RISCVTargetLowering::lowerVPStridedStore(SDValue Op,
 
   auto *VPNode = cast<VPStridedStoreSDNode>(Op);
   if (!canLowerToUnorderedStridedStore(*VPNode, DAG))
-    //return lowerOrderedStridedStore(*VPNode, DAG);
-    return Op;
+    return lowerOrderedStridedStore(*VPNode, DAG, Subtarget);
 
   SDValue StoreVal = VPNode->getValue();
   MVT VT = StoreVal.getSimpleValueType();
