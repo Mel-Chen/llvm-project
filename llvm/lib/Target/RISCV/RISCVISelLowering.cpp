@@ -17106,8 +17106,18 @@ static SDValue lowerOrderedStridedStore(VPStridedStoreSDNode &Node,
   SDValue Val = Node.getValue();
   SDValue VL = Node.getVectorLength();
 
+  bool IsUnmasked = ISD::isConstantSplatVectorAllOnes(Mask);
   MVT VT = Val.getSimpleValueType();
-  MVT IndexVT = VT.changeVectorElementType(XLenVT);
+  MVT ContainerVT = VT;
+  if (VT.isFixedLengthVector()) {
+    ContainerVT = getContainerForFixedLengthVector(VT, Subtarget);
+    Val = convertToScalableVector(ContainerVT, Val, DAG, Subtarget);
+    if (!IsUnmasked)
+      Mask = convertToScalableVector(getMaskTypeFor(ContainerVT), Mask, DAG,
+                                     Subtarget);
+  }
+
+  MVT IndexVT = ContainerVT.changeVectorElementType(XLenVT);
   SDValue AllOnesMask = getAllOnesMask(IndexVT, VL, DL, DAG);
   SDValue StepVec = DAG.getNode(RISCVISD::VID_VL, DL, IndexVT, AllOnesMask, VL);
   assert(Node.getStride().getValueType() == XLenVT && "Unexpected stride type");
@@ -17118,7 +17128,6 @@ static SDValue lowerOrderedStridedStore(VPStridedStoreSDNode &Node,
       DAG.getNode(RISCVISD::MUL_VL, DL, IndexVT, StepVec, SplatStride,
                   DAG.getUNDEF(IndexVT), AllOnesMask, VL);
 
-  bool IsUnmasked = ISD::isConstantSplatVectorAllOnes(Mask);
   unsigned IntID =
       IsUnmasked ? Intrinsic::riscv_vsoxei : Intrinsic::riscv_vsoxei_mask;
   SmallVector<SDValue, 8> Ops{Node.getChain(),
